@@ -1,0 +1,122 @@
+{
+  "row_counts": {
+    "transactions_raw": 50000,
+    "customers_raw": 1000
+  },
+  "completeness": {
+    "transactions_missing_by_col": {
+      "Transaction_ID": 0,
+      "Customer_ID": 0,
+      "Transaction_Date": 0,
+      "Category": 0,
+      "Channel": 0,
+      "Units_Sold": 750,
+      "Price_Per_Unit": 0,
+      "Total_Amount": 750,
+      "Payment_Method": 0,
+      "Region": 0
+    },
+    "customers_missing_by_col": {
+      "Customer_ID": 0,
+      "Gender": 0,
+      "Age": 0,
+      "Membership_Tier": 0,
+      "Signup_Date": 0
+    },
+    "missing_units_count": 750,
+    "missing_units_pct": 1.5,
+    "missing_transaction_ids_sample": [
+      "TXN-10059",
+      "TXN-10274",
+      "TXN-10285",
+      "TXN-10312",
+      "TXN-10336",
+      "TXN-10354",
+      "TXN-10450",
+      "TXN-10471",
+      "TXN-10490",
+      "TXN-10495",
+      "TXN-10602",
+      "TXN-10678",
+      "TXN-10760",
+      "TXN-10806",
+      "TXN-10837",
+      "TXN-10838",
+      "TXN-10920",
+      "TXN-10936",
+      "TXN-10987",
+      "TXN-11007"
+    ]
+  },
+  "validity": {
+    "transaction_id_format_valid": true,
+    "customer_id_format_valid": true,
+    "transaction_pk_unique": true,
+    "customer_pk_unique": true,
+    "age_range_18_90_valid": true,
+    "price_non_negative_valid": true,
+    "domain_violations": {},
+    "dirty_formatting_count": 0,
+    "dirty_formatting_sample": [],
+    "total_formula_mismatches": 0
+  },
+  "referential_integrity": {
+    "fk_column": "Customer_ID",
+    "matched_rows": 50000,
+    "total_rows": 50000,
+    "fk_match_rate_pct": 100.0,
+    "meets_99pct_threshold": true
+  },
+  "outliers_units_sold": {
+    "count_non_null": 49250,
+    "q1": 6.0,
+    "q3": 19.0,
+    "iqr": 13.0,
+    "lower_fence": -13.5,
+    "upper_fence": 38.5,
+    "mean": 13.7536,
+    "std": 40.5671,
+    "iqr_flagged_count": 50,
+    "z_score_gt_3_count": 50,
+    "iqr_and_z_match_exact": true,
+    "outlier_value_distribution": {
+      "999": 16,
+      "1200": 15,
+      "1500": 19
+    },
+    "outlier_transaction_ids_sample": [
+      "TXN-11200",
+      "TXN-11937",
+      "TXN-11962",
+      "TXN-12599",
+      "TXN-13269",
+      "TXN-13429",
+      "TXN-13801",
+      "TXN-15351",
+      "TXN-16783",
+      "TXN-17742",
+      "TXN-17820",
+      "TXN-18039",
+      "TXN-19623",
+      "TXN-19664",
+      "TXN-21275",
+      "TXN-22668",
+      "TXN-22844",
+      "TXN-22903",
+      "TXN-24130",
+      "TXN-24581"
+    ]
+  },
+  "outliers_total_amount_naive": {
+    "count_non_null": 49250,
+    "q1": 500.0,
+    "q3": 2880.0,
+    "iqr": 2380.0,
+    "lower_fence": -3070.0,
+    "upper_fence": 6450.0,
+    "mean": 3181.6853,
+    "std": 15697.611,
+    "iqr_flagged_count": 5300,
+    "note": "Naive Total_Amount IQR flags high-price Household orders (890 THB/unit) even at normal quantities (8-24 units)."
+  }
+}

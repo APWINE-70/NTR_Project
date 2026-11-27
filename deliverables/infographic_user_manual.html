@@ -1,0 +1,238 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Infographic User Manual — SmartRetail Thailand (NTR_Project)</title>
+  <style>
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      padding: 24px;
+      font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+      background: #e2e8f0;
+      color: #0f172a;
+    }
+    .poster {
+      max-width: 1020px;
+      margin: 0 auto;
+      background: #ffffff;
+      border-radius: 24px;
+      overflow: hidden;
+      box-shadow: 0 24px 60px rgba(15, 23, 42, 0.22);
+    }
+    .hero {
+      background: linear-gradient(135deg, #0f172a 0%, #312e81 55%, #4f46e5 100%);
+      color: #ffffff;
+      padding: 32px 36px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .hero-badge {
+      display: inline-block;
+      background: rgba(255, 255, 255, 0.16);
+      border: 1px solid rgba(255, 255, 255, 0.28);
+      border-radius: 999px;
+      padding: 4px 12px;
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      margin-bottom: 10px;
+    }
+    .hero h1 { margin: 0 0 8px; font-size: 28px; line-height: 1.25; }
+    .hero p { margin: 0; font-size: 14px; color: #e0e7ff; max-width: 580px; }
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 10px;
+      min-width: 260px;
+    }
+    .stat-pill {
+      background: rgba(255, 255, 255, 0.12);
+      border: 1px solid rgba(255, 255, 255, 0.2);
+      border-radius: 12px;
+      padding: 10px 14px;
+      text-align: center;
+    }
+    .stat-pill strong { display: block; font-size: 18px; color: #ffffff; }
+    .stat-pill span { font-size: 11px; color: #c7d2fe; }
+
+    .body { padding: 28px 36px 34px; display: grid; gap: 24px; }
+    .section-title {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-size: 17px;
+      font-weight: 800;
+      color: #1e1b4b;
+      margin: 0 0 12px;
+    }
+    .section-num {
+      width: 28px; height: 28px; border-radius: 8px;
+      background: #4f46e5; color: #fff;
+      display: inline-flex; align-items: center; justify-content: center;
+      font-size: 14px; font-weight: 800;
+    }
+
+    .steps-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; }
+    .step-card {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 14px;
+      padding: 16px;
+      background: #f8fafc;
+      position: relative;
+    }
+    .step-tag {
+      display: inline-block; font-size: 11px; font-weight: 800;
+      padding: 3px 9px; border-radius: 999px;
+      background: #eef2ff; color: #4338ca; margin-bottom: 8px;
+    }
+    .step-card h3 { margin: 0 0 6px; font-size: 15px; color: #0f172a; }
+    .step-card p { margin: 0; font-size: 12.5px; color: #475569; line-height: 1.5; }
+
+    .two-col { display: grid; grid-template-columns: 1.15fr 0.85fr; gap: 20px; }
+    .panel {
+      border: 1.5px solid #e2e8f0;
+      border-radius: 16px;
+      padding: 18px 20px;
+      background: #ffffff;
+    }
+    .pipeline-flow {
+      display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+      margin-top: 10px;
+    }
+    .pipe-node {
+      flex: 1; min-width: 110px; text-align: center;
+      border-radius: 12px; padding: 10px 8px; font-size: 12px;
+      border: 1px solid #cbd5e1; background: #f1f5f9;
+    }
+    .pipe-node.clean { background: #ecfdf5; border-color: #6ee7b7; color: #065f46; }
+    .pipe-node.warn { background: #fffbeb; border-color: #fcd34d; color: #92400e; }
+    .pipe-node strong { display: block; font-size: 14px; }
+    .arrow { font-weight: 900; color: #64748b; font-size: 16px; }
+
+    .insight-list { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+    .insight-list li {
+      font-size: 12.5px; line-height: 1.45;
+      padding: 8px 12px; border-radius: 10px;
+      background: #f8fafc; border-left: 4px solid #4f46e5;
+    }
+    .insight-list li strong { color: #1e1b4b; }
+
+    .cred-box {
+      background: #0f172a; color: #f8fafc;
+      border-radius: 14px; padding: 16px 20px;
+      display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 14px;
+    }
+    .cred-box code {
+      background: rgba(255,255,255,0.14); padding: 3px 8px; border-radius: 6px;
+      font-family: ui-monospace, monospace; color: #a5b4fc;
+    }
+
+    @media (max-width: 820px) {
+      .steps-4, .two-col { grid-template-columns: 1fr; }
+    }
+    @media print {
+      body { background: #fff; padding: 0; }
+      .poster { box-shadow: none; border-radius: 0; }
+    }
+  </style>
+</head>
+<body>
+  <article class="poster">
+    <header class="hero">
+      <div>
+        <span class="hero-badge">INFOGRAPHIC USER MANUAL • NTR_PROJECT</span>
+        <h1>คู่มือใช้งานระบบ SmartRetail Thailand</h1>
+        <p>
+          ระบบวิเคราะห์พฤติกรรมลูกค้าและยอดขาย Omnichannel (Online &amp; In-Store)
+          ออกแบบตามหลัก <strong>Overview → Detail</strong> หาคำตอบได้ภายใน 3 คลิก
+        </p>
+      </div>
+      <div class="hero-stats">
+        <div class="stat-pill"><strong>50,000</strong><span>Raw Transactions</span></div>
+        <div class="stat-pill"><strong>49,200</strong><span>Cleaned Core (98.4%)</span></div>
+        <div class="stat-pill"><strong>100.0%</strong><span>FK Match (1,000 คน)</span></div>
+        <div class="stat-pill"><strong>฿142.16M</strong><span>Verified Revenue</span></div>
+      </div>
+    </header>
+
+    <div class="body">
+      <section>
+        <h2 class="section-title"><span class="section-num">1</span> ขั้นตอนการใช้งานเว็บ Dashboard (4 คลิกครบทุกมุมมอง)</h2>
+        <div class="steps-4">
+          <div class="step-card">
+            <span class="step-tag">STEP 1 • LOGIN</span>
+            <h3>เข้าสู่ระบบสำหรับกรรมการ</h3>
+            <p>เปิดหน้าเว็บ กดปุ่ม <strong>“กรอกอัตโนมัติ 1 คลิก”</strong> หรือพิมพ์บัญชีทดสอบ แล้วกดเข้าสู่ระบบ</p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">STEP 2 • OVERVIEW</span>
+            <h3>ดูภาพรวมและสลับโหมด</h3>
+            <p>สลับดู <strong>Cleaned Core (49,200)</strong> เทียบกับ <strong>Raw (49,250)</strong> พร้อมกรอง Channel / Category / Region</p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">STEP 3 • DRILL-DOWN</span>
+            <h3>เจาะลึก Insight &amp; Audit</h3>
+            <p>กดแท็บ 2 ดู Loyalty &amp; Correlation และแท็บ 3 ตรวจสอบ Outliers 50 แถว + Sensitivity Check</p>
+          </div>
+          <div class="step-card">
+            <span class="step-tag">STEP 4 • EXPORT</span>
+            <h3>ค้นหาและส่งออก CSV</h3>
+            <p>ใช้แท็บ 4 ค้นหารายการ หรือกดปุ่ม <strong>Export View CSV</strong> / <strong>Full Cleaned CSV (49.2k)</strong></p>
+          </div>
+        </div>
+      </section>
+
+      <section class="two-col">
+        <div class="panel">
+          <h2 class="section-title"><span class="section-num">2</span> แนวคิดการวิเคราะห์ &amp; Dual-Reporting Pipeline</h2>
+          <p style="font-size:12.5px; color:#475569; margin:0 0 10px;">
+            ไม่ลบทิ้งเงียบๆ แต่ติด Flag ครบทุกแถวและตรวจ Outlier ที่ <code>Units_Sold</code> เพื่อไม่ตัดสินค้าหมวด <code>Household</code> (฿890/ชิ้น) ออกผิดพลาด
+          </p>
+          <div class="pipeline-flow">
+            <div class="pipe-node"><strong>50,000</strong>Raw CSV<br />(FK 100%)</div>
+            <span class="arrow">→</span>
+            <div class="pipe-node warn"><strong>-750</strong>Missing NaN<br />(+1.49% Check)</div>
+            <span class="arrow">→</span>
+            <div class="pipe-node warn"><strong>-50</strong>Outliers<br />(999–1,500)</div>
+            <span class="arrow">→</span>
+            <div class="pipe-node clean"><strong>49,200</strong>Cleaned Core<br />(฿142.16M)</div>
+          </div>
+          <div style="margin-top:12px; font-size:12px; color:#334155; background:#f8fafc; padding:10px 12px; border-radius:10px;">
+            <strong>กรอบการอ่านทุกกราฟ (What → So What → Now What):</strong>
+            ใต้ทุกกราฟใน Dashboard มีกล่องสรุป <em>เกิดอะไรขึ้น → สำคัญอย่างไร → ต้องทำอะไรต่อ</em> ช่วยให้ผู้บริหารตัดสินใจได้ทันที
+          </div>
+        </div>
+
+        <div class="panel">
+          <h2 class="section-title"><span class="section-num">3</span> 5 Key Insights ที่ค้นพบจากข้อมูลจริง</h2>
+          <ul class="insight-list">
+            <li><strong>1. Outlier Bias (+9.28%):</strong> 50 แถวผิดปกติปั่นรายได้เกินจริง ฿14.54M และดัน Std พุ่ง 3.57 เท่า</li>
+            <li><strong>2. Flat Growth:</strong> รายได้ทั้งปี 2025 นิ่งที่ ~฿11.85M/เดือน ไม่มีแรงส่งขาขึ้น</li>
+            <li><strong>3. Product Mix (r=0.812):</strong> Household + Personal Care (35.4% บิล) สร้างรายได้ถึง <strong>79.78%</strong></li>
+            <li><strong>4. West Gap:</strong> ภาคตะวันตก AOV สูงสุด (฿2,947) แต่บิลน้อยกว่า Central 3.36 เท่า</li>
+            <li><strong>5. Loyalty Paradox:</strong> Platinum ซื้อมากกว่า Basic แค่ +2.6% ต้องปรับสิทธิประโยชน์ใหม่</li>
+          </ul>
+        </div>
+      </section>
+
+      <footer class="cred-box">
+        <div>
+          <strong style="font-size:14px;">ข้อมูลเข้าใช้งานสำหรับกรรมการ (Judge Demo &amp; Local Fallback)</strong><br />
+          <span style="font-size:12px; color:#cbd5e1;">
+            Email: <code>judge@smartretail.co.th</code> &nbsp;|&nbsp; Password: <code>SmartRetail2025!</code>
+          </span>
+        </div>
+        <div style="font-size:12px; color:#cbd5e1; text-align:right;">
+          รันออฟไลน์สำรอง: <code>.\scripts\run_local.ps1</code> (Port 8080)<br />
+          ทดสอบความถูกต้อง: <code>python -m unittest discover -s tests -v</code>
+        </div>
+      </footer>
+    </div>
+  </article>
+</body>
+</html>

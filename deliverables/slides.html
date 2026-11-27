@@ -1,0 +1,343 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SmartRetail Thailand — Executive Presentation (12 Slides)</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #ffffff;
+      --accent: #4f46e5;
+      --accent2: #10b981;
+      --warn: #d97706;
+      --text: #0f172a;
+      --muted: #475569;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      font-family: "Inter", "Noto Sans Thai", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+    }
+    .deck { max-width: 1080px; margin: 0 auto; padding: 24px 16px 80px; }
+    .controls {
+      position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%);
+      background: rgba(15,23,42,0.92); color: #fff; padding: 10px 18px;
+      border-radius: 999px; display: flex; gap: 14px; align-items: center;
+      border: 1px solid #334155; z-index: 50; font-size: 14px;
+    }
+    .controls button {
+      background: var(--accent); color: #fff; border: 0; padding: 6px 14px;
+      border-radius: 999px; cursor: pointer; font-weight: 600;
+    }
+    .slide {
+      background: var(--card); border-radius: 20px; padding: 42px 48px;
+      min-height: 580px; margin-bottom: 28px; box-shadow: 0 20px 50px rgba(0,0,0,0.35);
+      display: flex; flex-direction: column; justify-content: space-between;
+      page-break-after: always;
+    }
+    .tag {
+      display: inline-block; font-size: 12px; font-weight: 700; letter-spacing: 0.06em;
+      text-transform: uppercase; padding: 4px 12px; border-radius: 999px;
+      background: #eef2ff; color: var(--accent); margin-bottom: 12px;
+    }
+    h1 { font-size: 38px; line-height: 1.2; margin: 0 0 12px; color: #0f172a; }
+    h2 { font-size: 28px; line-height: 1.25; margin: 0 0 16px; color: #0f172a; }
+    p.lead { font-size: 19px; color: var(--muted); line-height: 1.5; margin: 0 0 20px; }
+    .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+    .box {
+      border: 1px solid #e2e8f0; background: #f8fafc; border-radius: 14px; padding: 18px 20px;
+    }
+    .kpi { font-size: 30px; font-weight: 800; color: var(--accent); margin: 4px 0; }
+    .kpi.green { color: var(--accent2); }
+    .kpi.amber { color: var(--warn); }
+    table { width: 100%; border-collapse: collapse; font-size: 15px; margin-top: 8px; }
+    th, td { border: 1px solid #cbd5e1; padding: 10px 12px; text-align: left; }
+    th { background: #f1f5f9; font-weight: 700; }
+    td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; }
+    ul { margin: 8px 0; padding-left: 20px; line-height: 1.7; font-size: 17px; }
+    .footer {
+      display: flex; justify-content: space-between; font-size: 13px; color: #64748b;
+      border-top: 1px solid #e2e8f0; padding-top: 12px; margin-top: 24px;
+    }
+    @media print {
+      body { background: #fff; }
+      .controls { display: none; }
+      .deck { padding: 0; max-width: 100%; }
+      .slide { box-shadow: none; border: 1px solid #e2e8f0; margin: 0; min-height: 92vh; }
+    }
+  </style>
+</head>
+<body>
+  <div class="deck">
+    <section class="slide">
+      <div>
+        <span class="tag">Slide 1 • Executive Brief</span>
+        <h1>SmartRetail Thailand</h1>
+        <p class="lead">การวิเคราะห์พฤติกรรมลูกค้าและประสิทธิภาพยอดขายธุรกิจค้าปลีก (50,000 ธุรกรรม × 1,000 ลูกค้า)</p>
+        <div class="grid-3">
+          <div class="box"><div>Cleaned Transactions</div><div class="kpi">49,200</div><div>จาก 50,000 แถว (98.4%)</div></div>
+          <div class="box"><div>Cleaned Revenue</div><div class="kpi green">฿142.16M</div><div>ปี 2025 (12 เดือนเต็ม)</div></div>
+          <div class="box"><div>FK Match Rate</div><div class="kpi">100.0%</div><div>เชื่อมครบ 1,000 ลูกค้า</div></div>
+        </div>
+      </div>
+      <div class="footer"><span>NTR_Project • อศท. Data Analytics Competition</span><span>0:00 – 0:30</span></div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <span class="tag">Slide 2 • Problem</span>
+        <h2>ทำไมยอดขาย SmartRetail เติบโตลดลง?</h2>
+        <p class="lead">ธุรกิจมีทั้งช่องทาง Online และ In-Store ทั่ว 5 ภูมิภาค แต่รายได้ตลอดปี 2025 ทรงตัวนิ่งไร้แรงส่ง</p>
+        <div class="grid-2">
+          <div class="box">
+            <h3>ภารกิจ Data Analyst</h3>
+            <ul>
+              <li>ตรวจสอบคุณภาพและเชื่อมโยง 2 ตาราง (FK >= 99%)</li>
+              <li>จัดการ Missing Values และ Extreme Outliers</li>
+              <li>หา Root Cause จาก Time Series, Product Mix และ Loyalty</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>คำถามที่ผู้บริหารต้องการคำตอบ</h3>
+            <ul>
+              <li>ยอดขายที่แท้จริงหลังตัดข้อมูลผิดปกติคือเท่าใด?</li>
+              <li>หมวดสินค้า/ช่องทาง/ภูมิภาคใดคือตัวขับเคลื่อน?</li>
+              <li>ควรออกกลยุทธ์ใดเพื่อเร่งการเติบโตใน Q1–Q3?</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>Problem Statement</span><span>0:30 – 1:15</span></div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <span class="tag">Slide 3 • Method: 4-Dimension Audit</span>
+        <h2>โครงสร้าง Data Pipeline &amp; คุณภาพข้อมูล 4 มิติ</h2>
+        <div class="grid-2">
+          <div class="box">
+            <h3>1. Completeness &amp; Integrity</h3>
+            <ul>
+              <li><strong>FK Match Rate:</strong> 50,000 / 50,000 (<strong>100.0%</strong>)</li>
+              <li><strong>Missing:</strong> 750 แถว (1.50%) ขาด Units &amp; Total พร้อมกัน</li>
+              <li><strong>Sensitivity Test:</strong> เติม Category Median ต่างเพียง +1.49%</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>2. Validity &amp; Outliers</h3>
+            <ul>
+              <li><strong>Domain &amp; Formula:</strong> 0 Errors (Units × Price = Total)</li>
+              <li><strong>Units IQR Fence:</strong> Upper = 38.5 ชิ้น (Q1=6, Q3=19)</li>
+              <li><strong>Exact Match:</strong> ทั้ง IQR และ |Z|&gt;3 จับได้ <strong>50 แถว</strong>ตรงกัน</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>Reproducible Python Pipeline + 5 Unit Tests</span><span>1:15 – 2:15</span></div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <span class="tag">Slide 4 • Method: Dual-Reporting Impact</span>
+        <h2>Outlier 0.10% (50 แถว) ปั่นรายได้รวมเกินจริงถึง +9.28%</h2>
+        <p class="lead">ตรวจจับที่ Units_Sold ({999, 1200, 1500}) แทน Total_Amount เพื่อไม่ตัดสินค้า Household (฿890/ชิ้น) ออกผิดพลาด</p>
+        <table>
+          <thead><tr><th>ตัวชี้วัด</th><th class="num">Raw Non-Null (49,250)</th><th class="num">Cleaned Core (49,200)</th><th class="num">ผลกระทบ</th></tr></thead>
+          <tbody>
+            <tr><td>Total Revenue</td><td class="num">฿156,698,000</td><td class="num"><strong>฿142,156,505</strong></td><td class="num">-฿14,541,495 (-9.28%)</td></tr>
+            <tr><td>Mean AOV</td><td class="num">฿3,181.69</td><td class="num"><strong>฿2,889.36</strong></td><td class="num">-฿292.33 (-9.19%)</td></tr>
+            <tr><td>Median AOV</td><td class="num">฿1,035.00</td><td class="num"><strong>฿1,035.00</strong></td><td class="num">0.00% (Robust)</td></tr>
+            <tr><td>Std Dev (Total_Amount)</td><td class="num">฿15,697.61</td><td class="num"><strong>฿4,399.19</strong></td><td class="num">-71.97% Noise</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="footer"><span>Dual-Reporting Principle</span><span>2:15 – 3:15</span></div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <span class="tag">Slide 5 • Finding 1: Time Series</span>
+        <h2>รายได้รายเดือนปี 2025 ทรงตัวนิ่ง (~฿11.85M/เดือน)</h2>
+        <div class="grid-3">
+          <div class="box"><div>ต่ำสุด (ก.พ., 28 วัน)</div><div class="kpi amber">฿10.97M</div><div>3,694 บิล</div></div>
+          <div class="box"><div>สูงสุด (ส.ค.)</div><div class="kpi green">฿12.53M</div><div>4,337 บิล</div></div>
+          <div class="box"><div>H1 vs H2 Growth</div><div class="kpi">+1.9%</div><div>฿70.40M vs ฿71.76M</div></div>
+        </div>
+        <div class="box" style="margin-top:20px">
+          <strong>So What:</strong> ยืนยันอาการเติบโตชะงักตลอดปี AOV แกว่งแคบๆ ที่ ฿2,750–฿2,994 ต้องสร้างตัวเร่งมูลค่าตะกร้าสินค้าใหม่
+        </div>
+      </div>
+      <div class="footer"><span>Time Series Analysis</span><span>3:15 – 4:10</span></div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <span class="tag">Slide 6 • Finding 2: Channel &amp; Payment</span>
+        <h2>Online ครองส่วนแบ่ง 55.53% แต่ AOV สูสี In-Store</h2>
+        <div class="grid-2">
+          <div class="box">
+            <h3>Online Channel</h3>
+            <div class="kpi">฿78.95M (55.53%)</div>
+            <p>27,166 บิล • AOV ฿2,906.06</p>
+          </div>
+          <div class="box">
+            <h3>In-Store Channel</h3>
+            <div class="kpi green">฿63.21M (44.47%)</div>
+            <p>22,034 บิล • AOV ฿2,868.78</p>
+          </div>
+        </div>
+        <div class="box" style="margin-top:18px">
+          <strong>Payment Mix:</strong> Credit Card <strong>40.51%</strong> | PromptPay <strong>30.03%</strong> | Cash <strong>29.46%</strong> (Digital Payment รวม 70.54%)
+        </div>
+      </div>
+      <div class="footer"><span>Channel &amp; Payment Comparison</span><span>4:10 – 5:00</span></div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <span class="tag">Slide 7 • Finding 3: Product Mix &amp; Correlation</span>
+        <h2>ราคาต่อหน่วยขับเคลื่อนรายได้แรงกว่าจำนวนชิ้น (r = 0.812 vs 0.360)</h2>
+        <table>
+          <thead><tr><th>Category</th><th class="num">Price/Unit</th><th class="num">Orders Share</th><th class="num">Revenue (THB)</th><th class="num">Revenue Share</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Household</strong></td><td class="num">฿890</td><td class="num">15.2%</td><td class="num"><strong>฿82,487,870</strong></td><td class="num"><strong>58.03%</strong></td></tr>
+            <tr><td><strong>Personal Care</strong></td><td class="num">฿250</td><td class="num">20.1%</td><td class="num"><strong>฿30,921,500</strong></td><td class="num"><strong>21.75%</strong></td></tr>
+            <tr><td>Dry Food</td><td class="num">฿120</td><td class="num">25.1%</td><td class="num">฿18,763,560</td><td class="num">13.20%</td></tr>
+            <tr><td>Beverages + Snacks</td><td class="num">฿35–฿45</td><td class="num">39.5%</td><td class="num">฿9,983,575</td><td class="num">7.02%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="footer"><span>64.6% ของบิลทำเงิน 20.2% vs 35.4% ของบิลทำเงิน 79.8%</span><span>5:00 – 6:00</span></div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <span class="tag">Slide 8 • Finding 4: Regional Opportunity</span>
+        <h2>ภาคตะวันตก (West) มี AOV สูงสุดในประเทศ แต่ขาดจำนวนบิล</h2>
+        <table>
+          <thead><tr><th>Region</th><th class="num">Orders</th><th class="num">Revenue (THB)</th><th class="num">Share</th><th class="num">Mean AOV</th></tr></thead>
+          <tbody>
+            <tr><td><strong>Central</strong></td><td class="num">17,058</td><td class="num">฿50,182,900</td><td class="num">35.30%</td><td class="num">฿2,941.90</td></tr>
+            <tr><td>North</td><td class="num">9,950</td><td class="num">฿28,656,930</td><td class="num">20.16%</td><td class="num">฿2,880.09</td></tr>
+            <tr><td>Northeast</td><td class="num">9,664</td><td class="num">฿27,191,490</td><td class="num">19.13%</td><td class="num">฿2,813.69</td></tr>
+            <tr><td>South</td><td class="num">7,459</td><td class="num">฿21,184,935</td><td class="num">14.90%</td><td class="num">฿2,840.18</td></tr>
+            <tr><td><strong>West</strong></td><td class="num">5,069</td><td class="num">฿14,940,250</td><td class="num">10.51%</td><td class="num"><strong>฿2,947.38 (#1)</strong></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="footer"><span>West AOV สูงกว่า Central แต่บิลน้อยกว่า 3.36 เท่า</span><span>6:00 – 6:50</span></div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <span class="tag">Slide 9 • Finding 5: Loyalty Paradox</span>
+        <h2>Loyalty Tier Paradox: Platinum ซื้อมากกว่า Basic แค่ +2.6%</h2>
+        <table>
+          <thead><tr><th>Membership Tier</th><th class="num">Customers</th><th class="num">Avg Orders/Yr</th><th class="num">Avg CLV/Yr</th><th class="num">Total Revenue</th></tr></thead>
+          <tbody>
+            <tr><td>Basic</td><td class="num">499</td><td class="num">48.96</td><td class="num">฿140,548</td><td class="num">฿70,133,595 (49.3%)</td></tr>
+            <tr><td>Silver</td><td class="num">304</td><td class="num">49.25</td><td class="num">฿143,332</td><td class="num">฿43,572,780 (30.7%)</td></tr>
+            <tr><td>Gold</td><td class="num">142</td><td class="num">49.63</td><td class="num">฿144,485</td><td class="num">฿20,516,905 (14.4%)</td></tr>
+            <tr><td>Platinum</td><td class="num">55</td><td class="num">49.96</td><td class="num">฿144,240</td><td class="num">฿7,933,225 (5.6%)</td></tr>
+          </tbody>
+        </table>
+        <div class="box" style="margin-top:16px"><strong>Insight:</strong> Age (r = -0.004) และ Tenure (r = 0.001) แทบไม่ส่งผล ระบบสมาชิกต้องรื้อโครงสร้างสิทธิประโยชน์ใหม่</div>
+      </div>
+      <div class="footer"><span>Customer Segmentation Analysis</span><span>6:50 – 7:45</span></div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <span class="tag">Slide 10 • Solution Architecture</span>
+        <h2>Web Dashboard: เร็ว ปลอดภัย และใช้งานได้ใน 3 คลิก</h2>
+        <div class="grid-2">
+          <div class="box">
+            <h3>Performance &amp; UX/UI</h3>
+            <ul>
+              <li><strong>Pre-aggregated OLAP Cube:</strong> ลดขนาดจาก 50k แถวเหลือ <strong>344.3 KB</strong></li>
+              <li><strong>Overview -&gt; Detail:</strong> 4 แท็บ พร้อมตัวกรอง real-time &lt; 5 ms</li>
+              <li><strong>What -&gt; So What -&gt; Now What:</strong> สรุปใต้ทุกกราฟ</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Deployment &amp; Judge Access</h3>
+            <ul>
+              <li><strong>Demo Account:</strong> <code>judge@smartretail.co.th</code> / <code>SmartRetail2025!</code></li>
+              <li><strong>Export:</strong> ดาวน์โหลดทั้ง View CSV และ Full 49,200 แถว</li>
+              <li><strong>Offline Fallback:</strong> <code>scripts/run_local.ps1</code> + Docker</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>Live Demo Walkthrough (30s)</span><span>7:45 – 8:30</span></div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <span class="tag">Slide 11 • Recommendations</span>
+        <h2>แผนปฏิบัติการเชิงธุรกิจ (Owner, Timeline &amp; KPI)</h2>
+        <table>
+          <thead><tr><th>กลยุทธ์</th><th>Owner</th><th>Timeline</th><th>Target KPI</th></tr></thead>
+          <tbody>
+            <tr><td>1. Data Guardrails (Max Units &lt;= 38, No NaN)</td><td>Data Eng &amp; IT/POS</td><td>30 วัน (Q1)</td><td>Missing &lt; 0.1%, Outlier = 0</td></tr>
+            <tr><td>2. Cross-Sell Bundle (Food/Bev + Household/PC)</td><td>Merchandising Lead</td><td>60 วัน (Q1–Q2)</td><td>เพิ่ม Mean AOV เป็น ฿3,200+ (+10%)</td></tr>
+            <tr><td>3. Loyalty 2.0 (Household Perks for Gold/Plat)</td><td>CRM &amp; Loyalty Lead</td><td>90 วัน (Q2)</td><td>Gold/Plat CLV &gt; Basic &gt;= 15%</td></tr>
+            <tr><td>4. Geo-Targeted Online Ads (West &amp; South)</td><td>Digital Mkt &amp; Ops</td><td>90 วัน (Q2–Q3)</td><td>เพิ่มคำสั่งซื้อ West/South +20%</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <div class="footer"><span>Actionable Roadmap</span><span>8:30 – 9:30</span></div>
+    </section>
+
+    <section class="slide">
+      <div>
+        <span class="tag">Slide 12 • Summary &amp; Q&amp;A</span>
+        <h2>สรุปส่งท้าย &amp; ความพร้อมตอบคำถาม</h2>
+        <div class="grid-2">
+          <div class="box">
+            <h3>บทสรุป 30 วินาที</h3>
+            <ul>
+              <li>ล้างข้อมูลลวง 14.54M ออก เหลือฐานจริง ฿142.16M</li>
+              <li>โฟกัส Cross-Sell เข้าสู่ Household/Personal Care (79.8%)</li>
+              <li>รื้อ Loyalty 2.0 และบุก Online ภาคตะวันตก/ใต้</li>
+            </ul>
+          </div>
+          <div class="box">
+            <h3>Q&amp;A Defense</h3>
+            <ul>
+              <li><strong>ทำไมไม่ลบ 750 Missing เฉยๆ?</strong> ทำ Dual-Reporting + Sensitivity Check แล้วต่างแค่ +1.49%</li>
+              <li><strong>ทำไมไม่ใช้ IQR กับ Total_Amount?</strong> ป้องกันการตัดบิล Household ปกติ 5,300 แถว</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+      <div class="footer"><span>Thank You • Q&amp;A Session</span><span>9:30 – 10:00</span></div>
+    </section>
+  </div>
+
+  <div class="controls">
+    <button onclick="move(-1)">◀ ก่อนหน้า</button>
+    <span id="counter">1 / 12</span>
+    <button onclick="move(1)">ถัดไป ▶</button>
+  </div>
+
+  <script>
+    const slides = Array.from(document.querySelectorAll('.slide'));
+    let idx = 0;
+    function show(i) {
+      idx = Math.max(0, Math.min(slides.length - 1, i));
+      slides[idx].scrollIntoView({ behavior: 'smooth', block: 'start' });
+      document.getElementById('counter').textContent = `${idx + 1} / ${slides.length}`;
+    }
+    function move(d) { show(idx + d); }
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'ArrowRight' || e.key === 'PageDown') move(1);
+      if (e.key === 'ArrowLeft' || e.key === 'PageUp') move(-1);
+    });
+  </script>
+</body>
+</html>

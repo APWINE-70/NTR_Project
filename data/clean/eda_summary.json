@@ -1,0 +1,1169 @@
+{
+  "dual_reporting": {
+    "raw_non_null": {
+      "Total_Amount": {
+        "count": 49250,
+        "sum": 156698000.0,
+        "mean": 3181.69,
+        "median": 1035.0,
+        "std": 15697.61,
+        "q1": 500.0,
+        "q3": 2880.0,
+        "iqr": 2380.0,
+        "min": 35.0,
+        "max": 1335000.0
+      },
+      "Units_Sold": {
+        "count": 49250,
+        "sum": 677363.0,
+        "mean": 13.75,
+        "median": 13.0,
+        "std": 40.57,
+        "q1": 6.0,
+        "q3": 19.0,
+        "iqr": 13.0,
+        "min": 1.0,
+        "max": 1500.0
+      },
+      "Price_Per_Unit": {
+        "count": 49250,
+        "sum": 11437350.0,
+        "mean": 232.23,
+        "median": 120.0,
+        "std": 288.94,
+        "q1": 45.0,
+        "q3": 250.0,
+        "iqr": 205.0,
+        "min": 35.0,
+        "max": 890.0
+      }
+    },
+    "clean_core": {
+      "Total_Amount": {
+        "count": 49200,
+        "sum": 142156505.0,
+        "mean": 2889.36,
+        "median": 1035.0,
+        "std": 4399.19,
+        "q1": 500.0,
+        "q3": 2880.0,
+        "iqr": 2380.0,
+        "min": 35.0,
+        "max": 21360.0
+      },
+      "Units_Sold": {
+        "count": 49200,
+        "sum": 614879.0,
+        "mean": 12.5,
+        "median": 13.0,
+        "std": 6.93,
+        "q1": 6.0,
+        "q3": 19.0,
+        "iqr": 13.0,
+        "min": 1.0,
+        "max": 24.0
+      },
+      "Price_Per_Unit": {
+        "count": 49200,
+        "sum": 11425810.0,
+        "mean": 232.23,
+        "median": 120.0,
+        "std": 288.93,
+        "q1": 45.0,
+        "q3": 250.0,
+        "iqr": 205.0,
+        "min": 35.0,
+        "max": 890.0
+      },
+      "Age": {
+        "count": 49200,
+        "sum": 2039799.0,
+        "mean": 41.46,
+        "median": 42.0,
+        "std": 13.73,
+        "q1": 30.0,
+        "q3": 53.0,
+        "iqr": 23.0,
+        "min": 18.0,
+        "max": 65.0
+      }
+    },
+    "missing_imputation_sensitivity": {
+      "missing_rows_count": 750,
+      "method": "Category median Units_Sold * Price_Per_Unit",
+      "imputed_added_revenue_thb": 2124480.0,
+      "total_revenue_if_imputed_thb": 144280985.0,
+      "revenue_diff_pct": 1.49
+    }
+  },
+  "breakdowns_clean_core": {
+    "Channel": [
+      {
+        "Channel": "Online",
+        "transactions": 27166,
+        "units_sold": 338809,
+        "total_revenue": 78945905.0,
+        "revenue_share_pct": 55.53,
+        "avg_order_value": 2906.06,
+        "median_order_value": 1035.0
+      },
+      {
+        "Channel": "In-Store",
+        "transactions": 22034,
+        "units_sold": 276070,
+        "total_revenue": 63210600.0,
+        "revenue_share_pct": 44.47,
+        "avg_order_value": 2868.78,
+        "median_order_value": 1000.0
+      }
+    ],
+    "Category": [
+      {
+        "Category": "Household",
+        "transactions": 7486,
+        "units_sold": 92683,
+        "total_revenue": 82487870.0,
+        "revenue_share_pct": 58.03,
+        "avg_order_value": 11018.95,
+        "median_order_value": 10680.0
+      },
+      {
+        "Category": "Personal Care",
+        "transactions": 9910,
+        "units_sold": 123686,
+        "total_revenue": 30921500.0,
+        "revenue_share_pct": 21.75,
+        "avg_order_value": 3120.23,
+        "median_order_value": 3000.0
+      },
+      {
+        "Category": "Dry Food",
+        "transactions": 12372,
+        "units_sold": 156363,
+        "total_revenue": 18763560.0,
+        "revenue_share_pct": 13.2,
+        "avg_order_value": 1516.61,
+        "median_order_value": 1560.0
+      },
+      {
+        "Category": "Beverages",
+        "transactions": 12101,
+        "units_sold": 150843,
+        "total_revenue": 6787935.0,
+        "revenue_share_pct": 4.77,
+        "avg_order_value": 560.94,
+        "median_order_value": 540.0
+      },
+      {
+        "Category": "Snacks",
+        "transactions": 7331,
+        "units_sold": 91304,
+        "total_revenue": 3195640.0,
+        "revenue_share_pct": 2.25,
+        "avg_order_value": 435.91,
+        "median_order_value": 420.0
+      }
+    ],
+    "Region": [
+      {
+        "Region": "Central",
+        "transactions": 17058,
+        "units_sold": 214151,
+        "total_revenue": 50182900.0,
+        "revenue_share_pct": 35.3,
+        "avg_order_value": 2941.9,
+        "median_order_value": 1035.0
+      },
+      {
+        "Region": "North",
+        "transactions": 9950,
+        "units_sold": 124616,
+        "total_revenue": 28656930.0,
+        "revenue_share_pct": 20.16,
+        "avg_order_value": 2880.09,
+        "median_order_value": 1035.0
+      },
+      {
+        "Region": "Northeast",
+        "transactions": 9664,
+        "units_sold": 119220,
+        "total_revenue": 27191490.0,
+        "revenue_share_pct": 19.13,
+        "avg_order_value": 2813.69,
+        "median_order_value": 1035.0
+      },
+      {
+        "Region": "South",
+        "transactions": 7459,
+        "units_sold": 93539,
+        "total_revenue": 21184935.0,
+        "revenue_share_pct": 14.9,
+        "avg_order_value": 2840.18,
+        "median_order_value": 1035.0
+      },
+      {
+        "Region": "West",
+        "transactions": 5069,
+        "units_sold": 63353,
+        "total_revenue": 14940250.0,
+        "revenue_share_pct": 10.51,
+        "avg_order_value": 2947.38,
+        "median_order_value": 1035.0
+      }
+    ],
+    "Payment_Method": [
+      {
+        "Payment_Method": "Credit Card",
+        "transactions": 19732,
+        "units_sold": 246988,
+        "total_revenue": 57591660.0,
+        "revenue_share_pct": 40.51,
+        "avg_order_value": 2918.69,
+        "median_order_value": 1035.0
+      },
+      {
+        "Payment_Method": "PromptPay",
+        "transactions": 14757,
+        "units_sold": 185131,
+        "total_revenue": 42686515.0,
+        "revenue_share_pct": 30.03,
+        "avg_order_value": 2892.63,
+        "median_order_value": 1035.0
+      },
+      {
+        "Payment_Method": "Cash",
+        "transactions": 14711,
+        "units_sold": 182760,
+        "total_revenue": 41878330.0,
+        "revenue_share_pct": 29.46,
+        "avg_order_value": 2846.74,
+        "median_order_value": 1000.0
+      }
+    ],
+    "Membership_Tier": [
+      {
+        "Membership_Tier": "Basic",
+        "transactions": 24431,
+        "units_sold": 304869,
+        "total_revenue": 70133595.0,
+        "revenue_share_pct": 49.34,
+        "avg_order_value": 2870.68,
+        "median_order_value": 1035.0
+      },
+      {
+        "Membership_Tier": "Silver",
+        "transactions": 14973,
+        "units_sold": 187895,
+        "total_revenue": 43572780.0,
+        "revenue_share_pct": 30.65,
+        "avg_order_value": 2910.09,
+        "median_order_value": 1035.0
+      },
+      {
+        "Membership_Tier": "Gold",
+        "transactions": 7048,
+        "units_sold": 88161,
+        "total_revenue": 20516905.0,
+        "revenue_share_pct": 14.43,
+        "avg_order_value": 2911.03,
+        "median_order_value": 1035.0
+      },
+      {
+        "Membership_Tier": "Platinum",
+        "transactions": 2748,
+        "units_sold": 33954,
+        "total_revenue": 7933225.0,
+        "revenue_share_pct": 5.58,
+        "avg_order_value": 2886.91,
+        "median_order_value": 1080.0
+      }
+    ],
+    "Gender": [
+      {
+        "Gender": "Female",
+        "transactions": 25397,
+        "units_sold": 316584,
+        "total_revenue": 72294005.0,
+        "revenue_share_pct": 50.86,
+        "avg_order_value": 2846.56,
+        "median_order_value": 1035.0
+      },
+      {
+        "Gender": "Male",
+        "transactions": 23803,
+        "units_sold": 298295,
+        "total_revenue": 69862500.0,
+        "revenue_share_pct": 49.14,
+        "avg_order_value": 2935.03,
+        "median_order_value": 1035.0
+      }
+    ],
+    "Age_Group": [
+      {
+        "Age_Group": "50+ (Senior)",
+        "transactions": 16430,
+        "units_sold": 204928,
+        "total_revenue": 46932245.0,
+        "revenue_share_pct": 33.01,
+        "avg_order_value": 2856.5,
+        "median_order_value": 1035.0
+      },
+      {
+        "Age_Group": "18-29 (Young Adult)",
+        "transactions": 12225,
+        "units_sold": 151624,
+        "total_revenue": 35439030.0,
+        "revenue_share_pct": 24.93,
+        "avg_order_value": 2898.9,
+        "median_order_value": 1035.0
+      },
+      {
+        "Age_Group": "30-39 (Early Career)",
+        "transactions": 10409,
+        "units_sold": 130059,
+        "total_revenue": 30278700.0,
+        "revenue_share_pct": 21.3,
+        "avg_order_value": 2908.9,
+        "median_order_value": 1035.0
+      },
+      {
+        "Age_Group": "40-49 (Mid Career)",
+        "transactions": 10136,
+        "units_sold": 128268,
+        "total_revenue": 29506530.0,
+        "revenue_share_pct": 20.76,
+        "avg_order_value": 2911.06,
+        "median_order_value": 1035.0
+      }
+    ]
+  },
+  "breakdowns_raw_inclusive": {
+    "Channel": [
+      {
+        "Channel": "Online",
+        "transactions": 27191,
+        "units_sold": 370903,
+        "total_revenue": 85938800.0,
+        "revenue_share_pct": 54.84,
+        "avg_order_value": 3160.56,
+        "median_order_value": 1035.0
+      },
+      {
+        "Channel": "In-Store",
+        "transactions": 22059,
+        "units_sold": 306460,
+        "total_revenue": 70759200.0,
+        "revenue_share_pct": 45.16,
+        "avg_order_value": 3207.72,
+        "median_order_value": 1000.0
+      }
+    ],
+    "Category": [
+      {
+        "Category": "Household",
+        "transactions": 7494,
+        "units_sold": 102682,
+        "total_revenue": 91386980.0,
+        "revenue_share_pct": 58.32,
+        "avg_order_value": 12194.69,
+        "median_order_value": 10680.0
+      },
+      {
+        "Category": "Personal Care",
+        "transactions": 9917,
+        "units_sold": 133286,
+        "total_revenue": 33321500.0,
+        "revenue_share_pct": 21.26,
+        "avg_order_value": 3360.04,
+        "median_order_value": 3000.0
+      },
+      {
+        "Category": "Dry Food",
+        "transactions": 12387,
+        "units_sold": 174357,
+        "total_revenue": 20922840.0,
+        "revenue_share_pct": 13.35,
+        "avg_order_value": 1689.1,
+        "median_order_value": 1560.0
+      },
+      {
+        "Category": "Beverages",
+        "transactions": 12118,
+        "units_sold": 172035,
+        "total_revenue": 7741575.0,
+        "revenue_share_pct": 4.94,
+        "avg_order_value": 638.85,
+        "median_order_value": 585.0
+      },
+      {
+        "Category": "Snacks",
+        "transactions": 7334,
+        "units_sold": 95003,
+        "total_revenue": 3325105.0,
+        "revenue_share_pct": 2.12,
+        "avg_order_value": 453.38,
+        "median_order_value": 420.0
+      }
+    ],
+    "Region": [
+      {
+        "Region": "Central",
+        "transactions": 17078,
+        "units_sold": 238442,
+        "total_revenue": 54259780.0,
+        "revenue_share_pct": 34.63,
+        "avg_order_value": 3177.17,
+        "median_order_value": 1035.0
+      },
+      {
+        "Region": "Northeast",
+        "transactions": 9676,
+        "units_sold": 134517,
+        "total_revenue": 31082280.0,
+        "revenue_share_pct": 19.84,
+        "avg_order_value": 3212.31,
+        "median_order_value": 1035.0
+      },
+      {
+        "Region": "North",
+        "transactions": 9954,
+        "units_sold": 130016,
+        "total_revenue": 29489430.0,
+        "revenue_share_pct": 18.82,
+        "avg_order_value": 2962.57,
+        "median_order_value": 1035.0
+      },
+      {
+        "Region": "South",
+        "transactions": 7467,
+        "units_sold": 103436,
+        "total_revenue": 24997380.0,
+        "revenue_share_pct": 15.95,
+        "avg_order_value": 3347.71,
+        "median_order_value": 1035.0
+      },
+      {
+        "Region": "West",
+        "transactions": 5075,
+        "units_sold": 70952,
+        "total_revenue": 16869130.0,
+        "revenue_share_pct": 10.77,
+        "avg_order_value": 3323.97,
+        "median_order_value": 1035.0
+      }
+    ]
+  },
+  "crosstabs_clean_core": {
+    "Channel_x_Payment": [
+      {
+        "Channel": "Online",
+        "Payment_Method": "Credit Card",
+        "transactions": 10861,
+        "units_sold": 135564,
+        "total_revenue": 31793820.0,
+        "revenue_share_pct": 22.37,
+        "avg_order_value": 2927.34
+      },
+      {
+        "Channel": "In-Store",
+        "Payment_Method": "Credit Card",
+        "transactions": 8871,
+        "units_sold": 111424,
+        "total_revenue": 25797840.0,
+        "revenue_share_pct": 18.15,
+        "avg_order_value": 2908.11
+      },
+      {
+        "Channel": "Online",
+        "Payment_Method": "Cash",
+        "transactions": 8163,
+        "units_sold": 101285,
+        "total_revenue": 23641480.0,
+        "revenue_share_pct": 16.63,
+        "avg_order_value": 2896.18
+      },
+      {
+        "Channel": "Online",
+        "Payment_Method": "PromptPay",
+        "transactions": 8142,
+        "units_sold": 101960,
+        "total_revenue": 23510605.0,
+        "revenue_share_pct": 16.54,
+        "avg_order_value": 2887.57
+      },
+      {
+        "Channel": "In-Store",
+        "Payment_Method": "PromptPay",
+        "transactions": 6615,
+        "units_sold": 83171,
+        "total_revenue": 19175910.0,
+        "revenue_share_pct": 13.49,
+        "avg_order_value": 2898.85
+      },
+      {
+        "Channel": "In-Store",
+        "Payment_Method": "Cash",
+        "transactions": 6548,
+        "units_sold": 81475,
+        "total_revenue": 18236850.0,
+        "revenue_share_pct": 12.83,
+        "avg_order_value": 2785.1
+      }
+    ],
+    "Membership_x_Channel": [
+      {
+        "Membership_Tier": "Basic",
+        "Channel": "Online",
+        "transactions": 13463,
+        "units_sold": 167715,
+        "total_revenue": 39292840.0,
+        "revenue_share_pct": 27.64,
+        "avg_order_value": 2918.58
+      },
+      {
+        "Membership_Tier": "Basic",
+        "Channel": "In-Store",
+        "transactions": 10968,
+        "units_sold": 137154,
+        "total_revenue": 30840755.0,
+        "revenue_share_pct": 21.69,
+        "avg_order_value": 2811.89
+      },
+      {
+        "Membership_Tier": "Silver",
+        "Channel": "Online",
+        "transactions": 8272,
+        "units_sold": 103547,
+        "total_revenue": 23980030.0,
+        "revenue_share_pct": 16.87,
+        "avg_order_value": 2898.94
+      },
+      {
+        "Membership_Tier": "Silver",
+        "Channel": "In-Store",
+        "transactions": 6701,
+        "units_sold": 84348,
+        "total_revenue": 19592750.0,
+        "revenue_share_pct": 13.78,
+        "avg_order_value": 2923.85
+      },
+      {
+        "Membership_Tier": "Gold",
+        "Channel": "Online",
+        "transactions": 3923,
+        "units_sold": 48828,
+        "total_revenue": 11207405.0,
+        "revenue_share_pct": 7.88,
+        "avg_order_value": 2856.85
+      },
+      {
+        "Membership_Tier": "Gold",
+        "Channel": "In-Store",
+        "transactions": 3125,
+        "units_sold": 39333,
+        "total_revenue": 9309500.0,
+        "revenue_share_pct": 6.55,
+        "avg_order_value": 2979.04
+      },
+      {
+        "Membership_Tier": "Platinum",
+        "Channel": "Online",
+        "transactions": 1508,
+        "units_sold": 18719,
+        "total_revenue": 4465630.0,
+        "revenue_share_pct": 3.14,
+        "avg_order_value": 2961.29
+      },
+      {
+        "Membership_Tier": "Platinum",
+        "Channel": "In-Store",
+        "transactions": 1240,
+        "units_sold": 15235,
+        "total_revenue": 3467595.0,
+        "revenue_share_pct": 2.44,
+        "avg_order_value": 2796.45
+      }
+    ],
+    "Category_x_Channel": [
+      {
+        "Category": "Household",
+        "Channel": "Online",
+        "transactions": 4184,
+        "units_sold": 51766,
+        "total_revenue": 46071740.0,
+        "revenue_share_pct": 32.41,
+        "avg_order_value": 11011.41
+      },
+      {
+        "Category": "Household",
+        "Channel": "In-Store",
+        "transactions": 3302,
+        "units_sold": 40917,
+        "total_revenue": 36416130.0,
+        "revenue_share_pct": 25.62,
+        "avg_order_value": 11028.51
+      },
+      {
+        "Category": "Personal Care",
+        "Channel": "Online",
+        "transactions": 5466,
+        "units_sold": 68106,
+        "total_revenue": 17026500.0,
+        "revenue_share_pct": 11.98,
+        "avg_order_value": 3114.98
+      },
+      {
+        "Category": "Personal Care",
+        "Channel": "In-Store",
+        "transactions": 4444,
+        "units_sold": 55580,
+        "total_revenue": 13895000.0,
+        "revenue_share_pct": 9.77,
+        "avg_order_value": 3126.69
+      },
+      {
+        "Category": "Dry Food",
+        "Channel": "Online",
+        "transactions": 6872,
+        "units_sold": 86624,
+        "total_revenue": 10394880.0,
+        "revenue_share_pct": 7.31,
+        "avg_order_value": 1512.64
+      },
+      {
+        "Category": "Dry Food",
+        "Channel": "In-Store",
+        "transactions": 5500,
+        "units_sold": 69739,
+        "total_revenue": 8368680.0,
+        "revenue_share_pct": 5.89,
+        "avg_order_value": 1521.58
+      },
+      {
+        "Category": "Beverages",
+        "Channel": "Online",
+        "transactions": 6606,
+        "units_sold": 82183,
+        "total_revenue": 3698235.0,
+        "revenue_share_pct": 2.6,
+        "avg_order_value": 559.83
+      },
+      {
+        "Category": "Beverages",
+        "Channel": "In-Store",
+        "transactions": 5495,
+        "units_sold": 68660,
+        "total_revenue": 3089700.0,
+        "revenue_share_pct": 2.17,
+        "avg_order_value": 562.27
+      },
+      {
+        "Category": "Snacks",
+        "Channel": "Online",
+        "transactions": 4038,
+        "units_sold": 50130,
+        "total_revenue": 1754550.0,
+        "revenue_share_pct": 1.23,
+        "avg_order_value": 434.51
+      },
+      {
+        "Category": "Snacks",
+        "Channel": "In-Store",
+        "transactions": 3293,
+        "units_sold": 41174,
+        "total_revenue": 1441090.0,
+        "revenue_share_pct": 1.01,
+        "avg_order_value": 437.62
+      }
+    ],
+    "Region_x_Channel": [
+      {
+        "Region": "Central",
+        "Channel": "Online",
+        "transactions": 9379,
+        "units_sold": 117896,
+        "total_revenue": 27867095.0,
+        "revenue_share_pct": 19.6,
+        "avg_order_value": 2971.22
+      },
+      {
+        "Region": "Central",
+        "Channel": "In-Store",
+        "transactions": 7679,
+        "units_sold": 96255,
+        "total_revenue": 22315805.0,
+        "revenue_share_pct": 15.7,
+        "avg_order_value": 2906.08
+      },
+      {
+        "Region": "North",
+        "Channel": "Online",
+        "transactions": 5501,
+        "units_sold": 68327,
+        "total_revenue": 16053510.0,
+        "revenue_share_pct": 11.29,
+        "avg_order_value": 2918.29
+      },
+      {
+        "Region": "Northeast",
+        "Channel": "Online",
+        "transactions": 5406,
+        "units_sold": 66562,
+        "total_revenue": 14969215.0,
+        "revenue_share_pct": 10.53,
+        "avg_order_value": 2769.0
+      },
+      {
+        "Region": "North",
+        "Channel": "In-Store",
+        "transactions": 4449,
+        "units_sold": 56289,
+        "total_revenue": 12603420.0,
+        "revenue_share_pct": 8.87,
+        "avg_order_value": 2832.87
+      },
+      {
+        "Region": "Northeast",
+        "Channel": "In-Store",
+        "transactions": 4258,
+        "units_sold": 52658,
+        "total_revenue": 12222275.0,
+        "revenue_share_pct": 8.6,
+        "avg_order_value": 2870.43
+      },
+      {
+        "Region": "South",
+        "Channel": "Online",
+        "transactions": 4078,
+        "units_sold": 51013,
+        "total_revenue": 11819480.0,
+        "revenue_share_pct": 8.31,
+        "avg_order_value": 2898.35
+      },
+      {
+        "Region": "South",
+        "Channel": "In-Store",
+        "transactions": 3381,
+        "units_sold": 42526,
+        "total_revenue": 9365455.0,
+        "revenue_share_pct": 6.59,
+        "avg_order_value": 2770.03
+      },
+      {
+        "Region": "West",
+        "Channel": "Online",
+        "transactions": 2802,
+        "units_sold": 35011,
+        "total_revenue": 8236605.0,
+        "revenue_share_pct": 5.79,
+        "avg_order_value": 2939.54
+      },
+      {
+        "Region": "West",
+        "Channel": "In-Store",
+        "transactions": 2267,
+        "units_sold": 28342,
+        "total_revenue": 6703645.0,
+        "revenue_share_pct": 4.72,
+        "avg_order_value": 2957.06
+      }
+    ]
+  },
+  "customer_tier_clv": [
+    {
+      "Membership_Tier": "Gold",
+      "customer_count": 142,
+      "avg_orders_per_customer": 49.63,
+      "avg_clv_thb": 144485.25,
+      "total_revenue": 20516905.0
+    },
+    {
+      "Membership_Tier": "Platinum",
+      "customer_count": 55,
+      "avg_orders_per_customer": 49.96,
+      "avg_clv_thb": 144240.45,
+      "total_revenue": 7933225.0
+    },
+    {
+      "Membership_Tier": "Silver",
+      "customer_count": 304,
+      "avg_orders_per_customer": 49.25,
+      "avg_clv_thb": 143331.51,
+      "total_revenue": 43572780.0
+    },
+    {
+      "Membership_Tier": "Basic",
+      "customer_count": 499,
+      "avg_orders_per_customer": 48.96,
+      "avg_clv_thb": 140548.29,
+      "total_revenue": 70133595.0
+    }
+  ],
+  "time_series_clean": {
+    "monthly": [
+      {
+        "Year_Month": "2025-01",
+        "transactions": 4263,
+        "units_sold": 54276,
+        "total_revenue": 12330985.0,
+        "revenue_share_pct": 8.67,
+        "avg_order_value": 2892.56,
+        "median_order_value": 1035.0
+      },
+      {
+        "Year_Month": "2025-02",
+        "transactions": 3694,
+        "units_sold": 46277,
+        "total_revenue": 10971770.0,
+        "revenue_share_pct": 7.72,
+        "avg_order_value": 2970.16,
+        "median_order_value": 1080.0
+      },
+      {
+        "Year_Month": "2025-03",
+        "transactions": 4222,
+        "units_sold": 52994,
+        "total_revenue": 11976710.0,
+        "revenue_share_pct": 8.43,
+        "avg_order_value": 2836.74,
+        "median_order_value": 1035.0
+      },
+      {
+        "Year_Month": "2025-04",
+        "transactions": 4090,
+        "units_sold": 50201,
+        "total_revenue": 12246560.0,
+        "revenue_share_pct": 8.61,
+        "avg_order_value": 2994.27,
+        "median_order_value": 1035.0
+      },
+      {
+        "Year_Month": "2025-05",
+        "transactions": 4066,
+        "units_sold": 51027,
+        "total_revenue": 11180430.0,
+        "revenue_share_pct": 7.86,
+        "avg_order_value": 2749.74,
+        "median_order_value": 1080.0
+      },
+      {
+        "Year_Month": "2025-06",
+        "transactions": 4019,
+        "units_sold": 49890,
+        "total_revenue": 11697635.0,
+        "revenue_share_pct": 8.23,
+        "avg_order_value": 2910.58,
+        "median_order_value": 1000.0
+      },
+      {
+        "Year_Month": "2025-07",
+        "transactions": 4170,
+        "units_sold": 51858,
+        "total_revenue": 12208395.0,
+        "revenue_share_pct": 8.59,
+        "avg_order_value": 2927.67,
+        "median_order_value": 1000.0
+      },
+      {
+        "Year_Month": "2025-08",
+        "transactions": 4337,
+        "units_sold": 54038,
+        "total_revenue": 12533170.0,
+        "revenue_share_pct": 8.82,
+        "avg_order_value": 2889.82,
+        "median_order_value": 1000.0
+      },
+      {
+        "Year_Month": "2025-09",
+        "transactions": 4061,
+        "units_sold": 50429,
+        "total_revenue": 11587820.0,
+        "revenue_share_pct": 8.15,
+        "avg_order_value": 2853.44,
+        "median_order_value": 1035.0
+      },
+      {
+        "Year_Month": "2025-10",
+        "transactions": 4159,
+        "units_sold": 52368,
+        "total_revenue": 12063115.0,
+        "revenue_share_pct": 8.49,
+        "avg_order_value": 2900.48,
+        "median_order_value": 1035.0
+      },
+      {
+        "Year_Month": "2025-11",
+        "transactions": 3934,
+        "units_sold": 48894,
+        "total_revenue": 11385335.0,
+        "revenue_share_pct": 8.01,
+        "avg_order_value": 2894.09,
+        "median_order_value": 1000.0
+      },
+      {
+        "Year_Month": "2025-12",
+        "transactions": 4185,
+        "units_sold": 52627,
+        "total_revenue": 11974580.0,
+        "revenue_share_pct": 8.42,
+        "avg_order_value": 2861.31,
+        "median_order_value": 990.0
+      }
+    ],
+    "monthly_by_channel": [
+      {
+        "Year_Month": "2025-01",
+        "Channel": "In-Store",
+        "transactions": 1953,
+        "units_sold": 25024,
+        "total_revenue": 5447205.0,
+        "revenue_share_pct": 3.83,
+        "avg_order_value": 2789.15
+      },
+      {
+        "Year_Month": "2025-01",
+        "Channel": "Online",
+        "transactions": 2310,
+        "units_sold": 29252,
+        "total_revenue": 6883780.0,
+        "revenue_share_pct": 4.84,
+        "avg_order_value": 2979.99
+      },
+      {
+        "Year_Month": "2025-02",
+        "Channel": "In-Store",
+        "transactions": 1663,
+        "units_sold": 21060,
+        "total_revenue": 4882725.0,
+        "revenue_share_pct": 3.43,
+        "avg_order_value": 2936.09
+      },
+      {
+        "Year_Month": "2025-02",
+        "Channel": "Online",
+        "transactions": 2031,
+        "units_sold": 25217,
+        "total_revenue": 6089045.0,
+        "revenue_share_pct": 4.28,
+        "avg_order_value": 2998.05
+      },
+      {
+        "Year_Month": "2025-03",
+        "Channel": "In-Store",
+        "transactions": 1888,
+        "units_sold": 23746,
+        "total_revenue": 5116660.0,
+        "revenue_share_pct": 3.6,
+        "avg_order_value": 2710.1
+      },
+      {
+        "Year_Month": "2025-03",
+        "Channel": "Online",
+        "transactions": 2334,
+        "units_sold": 29248,
+        "total_revenue": 6860050.0,
+        "revenue_share_pct": 4.83,
+        "avg_order_value": 2939.18
+      },
+      {
+        "Year_Month": "2025-04",
+        "Channel": "In-Store",
+        "transactions": 1829,
+        "units_sold": 22123,
+        "total_revenue": 5414100.0,
+        "revenue_share_pct": 3.81,
+        "avg_order_value": 2960.14
+      },
+      {
+        "Year_Month": "2025-04",
+        "Channel": "Online",
+        "transactions": 2261,
+        "units_sold": 28078,
+        "total_revenue": 6832460.0,
+        "revenue_share_pct": 4.81,
+        "avg_order_value": 3021.88
+      },
+      {
+        "Year_Month": "2025-05",
+        "Channel": "In-Store",
+        "transactions": 1818,
+        "units_sold": 22540,
+        "total_revenue": 5084400.0,
+        "revenue_share_pct": 3.58,
+        "avg_order_value": 2796.7
+      },
+      {
+        "Year_Month": "2025-05",
+        "Channel": "Online",
+        "transactions": 2248,
+        "units_sold": 28487,
+        "total_revenue": 6096030.0,
+        "revenue_share_pct": 4.29,
+        "avg_order_value": 2711.76
+      },
+      {
+        "Year_Month": "2025-06",
+        "Channel": "In-Store",
+        "transactions": 1796,
+        "units_sold": 22102,
+        "total_revenue": 5305500.0,
+        "revenue_share_pct": 3.73,
+        "avg_order_value": 2954.06
+      },
+      {
+        "Year_Month": "2025-06",
+        "Channel": "Online",
+        "transactions": 2223,
+        "units_sold": 27788,
+        "total_revenue": 6392135.0,
+        "revenue_share_pct": 4.5,
+        "avg_order_value": 2875.45
+      },
+      {
+        "Year_Month": "2025-07",
+        "Channel": "In-Store",
+        "transactions": 1876,
+        "units_sold": 23633,
+        "total_revenue": 5469935.0,
+        "revenue_share_pct": 3.85,
+        "avg_order_value": 2915.74
+      },
+      {
+        "Year_Month": "2025-07",
+        "Channel": "Online",
+        "transactions": 2294,
+        "units_sold": 28225,
+        "total_revenue": 6738460.0,
+        "revenue_share_pct": 4.74,
+        "avg_order_value": 2937.43
+      },
+      {
+        "Year_Month": "2025-08",
+        "Channel": "In-Store",
+        "transactions": 1924,
+        "units_sold": 24328,
+        "total_revenue": 5571545.0,
+        "revenue_share_pct": 3.92,
+        "avg_order_value": 2895.81
+      },
+      {
+        "Year_Month": "2025-08",
+        "Channel": "Online",
+        "transactions": 2413,
+        "units_sold": 29710,
+        "total_revenue": 6961625.0,
+        "revenue_share_pct": 4.9,
+        "avg_order_value": 2885.05
+      },
+      {
+        "Year_Month": "2025-09",
+        "Channel": "In-Store",
+        "transactions": 1804,
+        "units_sold": 22353,
+        "total_revenue": 5046750.0,
+        "revenue_share_pct": 3.55,
+        "avg_order_value": 2797.53
+      },
+      {
+        "Year_Month": "2025-09",
+        "Channel": "Online",
+        "transactions": 2257,
+        "units_sold": 28076,
+        "total_revenue": 6541070.0,
+        "revenue_share_pct": 4.6,
+        "avg_order_value": 2898.13
+      },
+      {
+        "Year_Month": "2025-10",
+        "Channel": "In-Store",
+        "transactions": 1848,
+        "units_sold": 23589,
+        "total_revenue": 5425855.0,
+        "revenue_share_pct": 3.82,
+        "avg_order_value": 2936.07
+      },
+      {
+        "Year_Month": "2025-10",
+        "Channel": "Online",
+        "transactions": 2311,
+        "units_sold": 28779,
+        "total_revenue": 6637260.0,
+        "revenue_share_pct": 4.67,
+        "avg_order_value": 2872.03
+      },
+      {
+        "Year_Month": "2025-11",
+        "Channel": "In-Store",
+        "transactions": 1787,
+        "units_sold": 22076,
+        "total_revenue": 5031705.0,
+        "revenue_share_pct": 3.54,
+        "avg_order_value": 2815.73
+      },
+      {
+        "Year_Month": "2025-11",
+        "Channel": "Online",
+        "transactions": 2147,
+        "units_sold": 26818,
+        "total_revenue": 6353630.0,
+        "revenue_share_pct": 4.47,
+        "avg_order_value": 2959.31
+      },
+      {
+        "Year_Month": "2025-12",
+        "Channel": "In-Store",
+        "transactions": 1848,
+        "units_sold": 23496,
+        "total_revenue": 5414220.0,
+        "revenue_share_pct": 3.81,
+        "avg_order_value": 2929.77
+      },
+      {
+        "Year_Month": "2025-12",
+        "Channel": "Online",
+        "transactions": 2337,
+        "units_sold": 29131,
+        "total_revenue": 6560360.0,
+        "revenue_share_pct": 4.61,
+        "avg_order_value": 2807.17
+      }
+    ]
+  },
+  "correlations_clean_core": {
+    "Units_Sold": {
+      "Units_Sold": 1.0,
+      "Price_Per_Unit": -0.006,
+      "Total_Amount": 0.36,
+      "Age": 0.004,
+      "Tenure_Days": 0.004
+    },
+    "Price_Per_Unit": {
+      "Units_Sold": -0.006,
+      "Price_Per_Unit": 1.0,
+      "Total_Amount": 0.812,
+      "Age": -0.004,
+      "Tenure_Days": 0.003
+    },
+    "Total_Amount": {
+      "Units_Sold": 0.36,
+      "Price_Per_Unit": 0.812,
+      "Total_Amount": 1.0,
+      "Age": -0.004,
+      "Tenure_Days": 0.001
+    },
+    "Age": {
+      "Units_Sold": 0.004,
+      "Price_Per_Unit": -0.004,
+      "Total_Amount": -0.004,
+      "Age": 1.0,
+      "Tenure_Days": -0.014
+    },
+    "Tenure_Days": {
+      "Units_Sold": 0.004,
+      "Price_Per_Unit": 0.003,
+      "Total_Amount": 0.001,
+      "Age": -0.014,
+      "Tenure_Days": 1.0
+    }
+  }
+}

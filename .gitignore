@@ -19,3 +19,13 @@ Desktop.ini
 *.log
 tmp/
 temp/
+
+# Python
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Node / Next.js
+web/node_modules/
+web/.next/
+web/out/
