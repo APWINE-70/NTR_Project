@@ -6,7 +6,7 @@
   <title>Infographic User Manual — SmartRetail Thailand (NTR_Project)</title>
   <style>
     @page {
-      size: 1080px 980px;
+      size: 11.5in 11in;
       margin: 0;
     }
     * { box-sizing: border-box; }
@@ -142,8 +142,10 @@
       .steps-4, .two-col { grid-template-columns: 1fr; }
     }
     @media print {
-      body { background: #fff; padding: 0; }
-      .poster { max-width: 1080px; width: 1080px; box-shadow: none; border-radius: 0; }
+      body { background: #fff; padding: 12px; }
+      .poster { max-width: 1050px; width: 1050px; margin: 0 auto; box-shadow: none; border-radius: 16px; }
+      .hero { padding: 24px 30px; }
+      .body { padding: 20px 30px 24px; gap: 16px; }
       .steps-4 { grid-template-columns: repeat(4, 1fr) !important; }
       .two-col { grid-template-columns: 1.15fr 0.85fr !important; }
     }
