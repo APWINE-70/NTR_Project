@@ -264,7 +264,7 @@
             <ul>
               <li><strong>Data Preparation:</strong> ตรวจสอบคุณภาพ เชื่อม PK/FK (≥ 99%) จัดการ Missing/Outliers และสร้าง Pipeline ทำซ้ำได้</li>
               <li><strong>Statistical EDA:</strong> วิเคราะห์ Mean/Median/Std/IQR, Time Series 12 เดือน, Correlation และเปรียบเทียบข้ามกลุ่ม</li>
-              <li><strong>Web System &amp; Deliverables:</strong> ออกแบบ Dashboard (`Overview → Detail`), Infographic และ Actionable Recommendations</li>
+              <li><strong>Web System &amp; Deliverables:</strong> ออกแบบ Dashboard (Overview → Detail), Infographic และ Actionable Recommendations</li>
             </ul>
           </div>
           <div class="card indigo">
@@ -317,8 +317,8 @@
           <div class="card white">
             <h3>2. Validity &amp; Outlier Detection</h3>
             <ul>
-              <li><strong>Domain &amp; Formula:</strong> 0 Errors (`Units × Price == Total` ตรง 100%, อายุ 18–65 ปี)</li>
-              <li><strong>Exact Agreement:</strong> ทั้ง IQR (`Upper = 38.5` จาก `Q1=6, Q3=19`) และ `|Z| &gt; 3.0` จับได้ <strong>50 แถวตรงกันเป๊ะ</strong></li>
+              <li><strong>Domain &amp; Formula:</strong> 0 Errors (<code>Units × Price == Total</code> ตรง 100%, อายุ 18–65 ปี)</li>
+              <li><strong>Exact Agreement:</strong> ทั้ง IQR (Upper = 38.5 จาก Q1=6, Q3=19) และ |Z| &gt; 3.0 จับได้ <strong>50 แถวตรงกันเป๊ะ</strong></li>
             </ul>
           </div>
         </div>
@@ -356,7 +356,7 @@
             <div>
               <h3>ทำไมห้ามใช้ IQR บน Total_Amount?</h3>
               <p style="font-size:14.5px; line-height:1.55; margin:0 0 12px;">
-                หากใช้ IQR บน <code>Total_Amount</code> (`Upper = ฿6,450`) ระบบจะตัดบิลปกติออกถึง <strong>5,300 แถว</strong>
+                หากใช้ IQR บน <code>Total_Amount</code> (Upper = ฿6,450) ระบบจะตัดบิลปกติออกถึง <strong>5,300 แถว</strong>
                 เพราะหมวด <code>Household</code> ราคา ฿890/ชิ้น ซื้อแค่ 8 ชิ้นก็เกิน ฿6,450 แล้ว
               </p>
             </div>

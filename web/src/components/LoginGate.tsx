@@ -54,7 +54,7 @@ export function LoginGate({ onAuthenticated }: LoginGateProps) {
         </div>
 
         <p className="text-sm text-slate-600 mb-6 leading-relaxed">
-          ระบบวิเคราะห์พฤติกรรมลูกค้าและประสิทธิภาพยอดขาย (`50,000` ธุรกรรม / `1,000` ลูกค้า)
+          ระบบวิเคราะห์พฤติกรรมลูกค้าและประสิทธิภาพยอดขาย (50,000 ธุรกรรม / 1,000 ลูกค้า)
           กรุณาเข้าสู่ระบบด้วยบัญชีสำหรับคณะกรรมการเพื่อดู Dashboard
         </p>
 

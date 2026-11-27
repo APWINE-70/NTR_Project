@@ -849,7 +849,7 @@ export function DashboardApp({ onLogout }: DashboardAppProps) {
                       FK Match Rate: 100.0%
                     </div>
                     <p className="mt-2 text-xs text-emerald-800">
-                      เชื่อมโยง `50,000 / 50,000` ธุรกรรมกับ `1,000` ลูกค้าได้ครบถ้วน (เกณฑ์ขั้นต่ำ 99%)
+                      เชื่อมโยง 50,000 / 50,000 ธุรกรรมกับ 1,000 ลูกค้าได้ครบถ้วน (เกณฑ์ขั้นต่ำ 99%)
                     </p>
                   </div>
                   <div className="rounded-2xl border border-amber-200 bg-amber-50 p-5">
@@ -858,7 +858,7 @@ export function DashboardApp({ onLogout }: DashboardAppProps) {
                       Missing Values: 750 แถว (1.50%)
                     </div>
                     <p className="mt-2 text-xs text-amber-800">
-                      ขาดทั้ง `Units_Sold` และ `Total_Amount` พร้อมกัน Sensitivity Test ด้วย Category Median ต่างเพียง +1.49%
+                      ขาดทั้ง <code>Units_Sold</code> และ <code>Total_Amount</code> พร้อมกัน Sensitivity Test ด้วย Category Median ต่างเพียง +1.49%
                     </p>
                   </div>
                   <div className="rounded-2xl border border-rose-200 bg-rose-50 p-5">
@@ -867,7 +867,7 @@ export function DashboardApp({ onLogout }: DashboardAppProps) {
                       Extreme Outliers: 50 แถว (0.10%)
                     </div>
                     <p className="mt-2 text-xs text-rose-800">
-                      พบ `999` (16), `1,200` (15), `1,500` (19) ชิ้น — ทั้ง IQR (`&gt;38.5`) และ `|Z|&gt;3` จับได้ตรงกัน 100%
+                      พบ 999 (16), 1,200 (15), 1,500 (19) ชิ้น — ทั้ง IQR (&gt;38.5) และ |Z|&gt;3 จับได้ตรงกัน 100%
                     </p>
                   </div>
                 </div>
@@ -878,8 +878,8 @@ export function DashboardApp({ onLogout }: DashboardAppProps) {
                     Dual-Reporting: ตารางเปรียบเทียบสถิติ Before vs After Cleaning
                   </h2>
                   <p className="text-xs text-slate-600 mb-4">
-                    หมายเหตุสำคัญ: การใช้ IQR บน `Total_Amount` โดยตรงจะตัดสินค้าหมวด `Household` (฿890/ชิ้น) ออกผิดพลาดถึง 5,300 แถว
-                    จึงต้องตรวจ Outlier ที่ `Units_Sold` (IQR Upper Fence = {data.quality_audit.outliers_units_sold.upper_fence} ชิ้น)
+                    หมายเหตุสำคัญ: การใช้ IQR บน <code>Total_Amount</code> โดยตรงจะตัดสินค้าหมวด Household (฿890/ชิ้น) ออกผิดพลาดถึง 5,300 แถว
+                    จึงต้องตรวจ Outlier ที่ <code>Units_Sold</code> (IQR Upper Fence = {data.quality_audit.outliers_units_sold.upper_fence} ชิ้น)
                   </p>
                   <div className="overflow-x-auto">
                     <table className="w-full text-sm">
