@@ -204,6 +204,10 @@ def run_eda(clean_dir: Path = CLEAN_DIR) -> Dict[str, Any]:
             "monthly": monthly,
             "monthly_by_channel": monthly_channel,
         },
+        "units_distribution_clean_core": [
+            {"units": int(u), "orders": int(cnt)}
+            for u, cnt in clean["Units_Sold"].value_counts().sort_index().items()
+        ],
         "correlations_clean_core": correlations,
     }
 

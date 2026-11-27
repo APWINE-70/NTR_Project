@@ -19,6 +19,7 @@ INCLUDE_DIRS = [
     "data/raw",
     "data/clean",
     "src",
+    "notebooks",
     "tests",
     "docs",
     "deliverables",

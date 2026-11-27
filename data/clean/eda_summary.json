@@ -1129,6 +1129,104 @@
       }
     ]
   },
+  "units_distribution_clean_core": [
+    {
+      "units": 1,
+      "orders": 2049
+    },
+    {
+      "units": 2,
+      "orders": 2062
+    },
+    {
+      "units": 3,
+      "orders": 2025
+    },
+    {
+      "units": 4,
+      "orders": 2039
+    },
+    {
+      "units": 5,
+      "orders": 2115
+    },
+    {
+      "units": 6,
+      "orders": 2056
+    },
+    {
+      "units": 7,
+      "orders": 2039
+    },
+    {
+      "units": 8,
+      "orders": 2102
+    },
+    {
+      "units": 9,
+      "orders": 2027
+    },
+    {
+      "units": 10,
+      "orders": 2025
+    },
+    {
+      "units": 11,
+      "orders": 2042
+    },
+    {
+      "units": 12,
+      "orders": 2005
+    },
+    {
+      "units": 13,
+      "orders": 2106
+    },
+    {
+      "units": 14,
+      "orders": 2025
+    },
+    {
+      "units": 15,
+      "orders": 2020
+    },
+    {
+      "units": 16,
+      "orders": 1993
+    },
+    {
+      "units": 17,
+      "orders": 2085
+    },
+    {
+      "units": 18,
+      "orders": 2007
+    },
+    {
+      "units": 19,
+      "orders": 2079
+    },
+    {
+      "units": 20,
+      "orders": 2076
+    },
+    {
+      "units": 21,
+      "orders": 2114
+    },
+    {
+      "units": 22,
+      "orders": 1998
+    },
+    {
+      "units": 23,
+      "orders": 2062
+    },
+    {
+      "units": 24,
+      "orders": 2049
+    }
+  ],
   "correlations_clean_core": {
     "Units_Sold": {
       "Units_Sold": 1.0,

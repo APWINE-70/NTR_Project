@@ -11,6 +11,7 @@
 - `data/raw/` — Untouched competition CSVs (`transactions_data.csv`, `customers_data.csv`)
 - `data/clean/` — Flagged/cleaned Parquet & CSV outputs, `quality_audit_summary.json`, `audit_log.json`, `eda_summary.json`
 - `src/` — Reproducible Python pipeline (`schema.py`, `audit_quality.py`, `clean_pipeline.py`, `eda_analysis.py`, `export_web_data.py`)
+- `notebooks/` — Jupyter analysis notebook (`smartretail_analysis.ipynb`)
 - `tests/` — `unittest` suite (`python -m unittest discover -s tests -v`)
 - `docs/` — Competition spec, 100-pt playbook, Data Dictionary, Quality & Cleaning reports, Executive Insights
 - `web/` — Next.js 14 Static Export (`output: "export"`, Tailwind, Recharts) consuming `web/src/data/dashboard_data.json`

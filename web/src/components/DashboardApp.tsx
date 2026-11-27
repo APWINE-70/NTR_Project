@@ -143,6 +143,7 @@ const data = rawBundle as unknown as {
       avg_clv_thb: number;
       total_revenue: number;
     }>;
+    units_distribution_clean_core: Array<{ units: number; orders: number }>;
     correlations_clean_core: Record<string, Record<string, number>>;
   };
   cube_clean: CubeRow[];
@@ -157,6 +158,30 @@ const COLORS = ["#4f46e5", "#0ea5e9", "#10b981", "#f59e0b", "#ec4899"];
 const formatTHB = (val: number) =>
   `฿${val.toLocaleString("en-US", { maximumFractionDigits: 0 })}`;
 const formatMillions = (val: number) => `${(val / 1_000_000).toFixed(2)}M`;
+
+const getHeatmapCellClass = (val: number, isDiagonal: boolean) => {
+  if (isDiagonal) return "bg-slate-800 text-white font-bold";
+  if (val >= 0.7) return "bg-indigo-600 text-white font-bold";
+  if (val >= 0.3) return "bg-indigo-200 text-indigo-950 font-bold";
+  if (val > 0.05) return "bg-indigo-50 text-indigo-900";
+  if (val <= -0.05) return "bg-rose-50 text-rose-900";
+  return "bg-white text-slate-700";
+};
+
+const DATA_DICTIONARY_ROWS = [
+  { field: "Transaction_ID", type: "String (PK)", constraint: "TXN-XXXX / XXXXX (Unique)" },
+  { field: "Customer_ID", type: "String (FK)", constraint: "CUST-XXX (100% Match)" },
+  { field: "Transaction_Date", type: "Date", constraint: "YYYY-MM-DD (2025-01..12)" },
+  { field: "Category", type: "String", constraint: "5 หมวด (Household..Snacks)" },
+  { field: "Channel", type: "String", constraint: "Online, In-Store" },
+  { field: "Units_Sold", type: "Integer", constraint: "1–24 ปกติ (750 NaN, 50 Outliers)" },
+  { field: "Price_Per_Unit", type: "Float (THB)", constraint: "35, 45, 120, 250, 890" },
+  { field: "Total_Amount", type: "Float (THB)", constraint: "Units_Sold × Price_Per_Unit" },
+  { field: "Payment_Method", type: "String", constraint: "Credit Card, PromptPay, Cash" },
+  { field: "Region", type: "String", constraint: "Central, North, Northeast, South, West" },
+  { field: "Gender / Age", type: "String / Int", constraint: "Male/Female, 18–65 ปี" },
+  { field: "Membership_Tier / Signup_Date", type: "String / Date", constraint: "Basic..Platinum, 2023–2024" },
+];
 
 export function DashboardApp({ onLogout }: DashboardAppProps) {
   const [activeTab, setActiveTab] = useState<TabKey>("overview");
@@ -729,9 +754,17 @@ export function DashboardApp({ onLogout }: DashboardAppProps) {
                   </div>
 
                   <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-                    <h2 className="text-base font-bold text-slate-900 mb-1">
-                      Pearson Correlation Matrix (Cleaned Core: 49,200 แถว)
-                    </h2>
+                    <div className="flex flex-wrap items-center justify-between gap-2 mb-1">
+                      <h2 className="text-base font-bold text-slate-900">
+                        Pearson Correlation Heatmap (Cleaned Core: 49,200 แถว)
+                      </h2>
+                      <div className="flex items-center gap-1.5 text-[11px] text-slate-600">
+                        <span className="inline-block h-3 w-3 rounded bg-rose-100 border border-rose-200" /> ลบ
+                        <span className="inline-block h-3 w-3 rounded bg-white border border-slate-200" /> 0
+                        <span className="inline-block h-3 w-3 rounded bg-indigo-200" /> ≥0.3
+                        <span className="inline-block h-3 w-3 rounded bg-indigo-600" /> ≥0.7
+                      </div>
+                    </div>
                     <p className="text-xs text-slate-500 mb-4">
                       ความสัมพันธ์เชิงเส้นระหว่างตัวแปรธุรกรรมและข้อมูลประชากรศาสตร์ลูกค้า
                     </p>
@@ -756,14 +789,11 @@ export function DashboardApp({ onLogout }: DashboardAppProps) {
                               {corrVars.map((colVar) => {
                                 const val =
                                   data.eda.correlations_clean_core[rowVar]?.[colVar] ?? 0;
-                                const highlight =
-                                  rowVar !== colVar && Math.abs(val) >= 0.3
-                                    ? "bg-indigo-100 text-indigo-900 font-bold"
-                                    : "text-slate-700";
+                                const cellClass = getHeatmapCellClass(val, rowVar === colVar);
                                 return (
                                   <td
                                     key={colVar}
-                                    className={`border border-slate-200 p-2 text-right font-mono ${highlight}`}
+                                    className={`border border-slate-200 p-2 text-right font-mono ${cellClass}`}
                                   >
                                     {val.toFixed(3)}
                                   </td>
@@ -780,6 +810,32 @@ export function DashboardApp({ onLogout }: DashboardAppProps) {
                       nowWhat="ตั้งเป้า KPI ฝ่ายขายใหม่จาก 'ยอดชิ้นขาย' เป็น 'สัดส่วนบิลที่มีสินค้า High-Margin (Household/Personal Care)'"
                     />
                   </div>
+                </div>
+
+                {/* Units_Sold Distribution Chart */}
+                <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                  <h2 className="text-base font-bold text-slate-900 mb-1">
+                    การกระจายตัวของจำนวนชิ้นต่อบิล (Units_Sold Distribution: 1–24 ชิ้น)
+                  </h2>
+                  <p className="text-xs text-slate-500 mb-4">
+                    Cleaned Core 49,200 แถว (Mean = 12.50, Median = 13.0, IQR = 13.0 [Q1=6, Q3=19], Max = 24 ชิ้น)
+                  </p>
+                  <ChartWrapper height={240}>
+                    <ResponsiveContainer width="100%" height="100%">
+                      <BarChart data={data.eda.units_distribution_clean_core}>
+                        <CartesianGrid strokeDasharray="3 3" stroke="#e2e8f0" />
+                        <XAxis dataKey="units" tick={{ fontSize: 11 }} />
+                        <YAxis domain={[0, "auto"]} tick={{ fontSize: 11 }} />
+                        <Tooltip formatter={(v: number) => `${v.toLocaleString()} บิล`} />
+                        <Bar dataKey="orders" name="จำนวนบิล (Orders)" fill="#6366f1" radius={[4, 4, 0, 0]} />
+                      </BarChart>
+                    </ResponsiveContainer>
+                  </ChartWrapper>
+                  <InsightFooter
+                    what="จำนวนชิ้นปกติใน Cleaned Core กระจายตัวสม่ำเสมอ (Uniform) ที่ ~1,993–2,115 บิลต่อค่า ตั้งแต่ 1 ถึง 24 ชิ้น ไม่มีหางยาวเกิน 24"
+                    soWhat="พิสูจน์ชัดเจนว่ากลุ่มค่า 999, 1,200 และ 1,500 ชิ้น (50 แถว) แยกขาดจากการกระจายตัวปกติอย่างสิ้นเชิง ไม่ใช่ลูกค้าทั่วไป"
+                    nowWhat="ใช้เกณฑ์ Upper Fence = 38.5 ชิ้น เป็นเพดานแจ้งเตือนความผิดปกติอัตโนมัติในระบบ POS/E-Commerce"
+                  />
                 </div>
 
                 {/* Payment & Age Group table */}
@@ -965,6 +1021,73 @@ export function DashboardApp({ onLogout }: DashboardAppProps) {
                         ))}
                       </tbody>
                     </table>
+                  </div>
+                </div>
+
+                {/* Missing Values Sample & Architecture / Data Dictionary */}
+                <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+                  <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+                    <h2 className="text-base font-bold text-slate-900 mb-1">
+                      ตัวอย่างรายการ Missing Values (10 จาก 750 แถว)
+                    </h2>
+                    <p className="text-xs text-slate-600 mb-3">
+                      ขาด Units_Sold &amp; Total_Amount พร้อมกัน (Sensitivity Test ด้วย Category Median ต่าง +1.49%)
+                    </p>
+                    <div className="overflow-x-auto">
+                      <table className="w-full text-xs">
+                        <thead className="bg-slate-100 text-slate-700">
+                          <tr>
+                            <th className="p-2 text-left">TXN ID</th>
+                            <th className="p-2 text-left">Date</th>
+                            <th className="p-2 text-left">Category</th>
+                            <th className="p-2 text-right">Price/Unit</th>
+                            <th className="p-2 text-left">Status</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {data.anomaly_missing_sample.slice(0, 10).map((row) => (
+                            <tr key={row.Transaction_ID}>
+                              <td className="p-2 font-mono font-semibold text-amber-800">{row.Transaction_ID}</td>
+                              <td className="p-2">{row.Transaction_Date}</td>
+                              <td className="p-2">{row.Category}</td>
+                              <td className="p-2 text-right font-mono">{formatTHB(row.Price_Per_Unit)}</td>
+                              <td className="p-2 font-mono text-amber-700">{row.clean_status}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
+                  </div>
+
+                  <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm space-y-4">
+                    <div>
+                      <h2 className="text-base font-bold text-slate-900 mb-1">
+                        System Performance &amp; Data Dictionary
+                      </h2>
+                      <p className="text-xs text-slate-600">
+                        บีบอัดข้อมูล Raw 3.87 MB (50,000 แถว) → 5D OLAP Cube 344.3 KB (ลดขนาด 11.2×) • First Load JS 233 kB • Filter Latency &lt; 5 ms
+                      </p>
+                    </div>
+                    <div className="overflow-x-auto max-h-64">
+                      <table className="w-full text-xs">
+                        <thead className="bg-slate-100 text-slate-700 sticky top-0">
+                          <tr>
+                            <th className="p-2 text-left">Field</th>
+                            <th className="p-2 text-left">Type</th>
+                            <th className="p-2 text-left">Constraint / Domain</th>
+                          </tr>
+                        </thead>
+                        <tbody className="divide-y divide-slate-100">
+                          {DATA_DICTIONARY_ROWS.map((d) => (
+                            <tr key={d.field}>
+                              <td className="p-2 font-mono font-semibold text-slate-900">{d.field}</td>
+                              <td className="p-2 text-slate-700">{d.type}</td>
+                              <td className="p-2 text-slate-600">{d.constraint}</td>
+                            </tr>
+                          ))}
+                        </tbody>
+                      </table>
+                    </div>
                   </div>
                 </div>
               </div>

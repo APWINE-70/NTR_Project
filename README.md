@@ -8,6 +8,7 @@
 - `data/raw/` — ชุดข้อมูลดิบ (`transactions_data.csv` 50,000 แถว, `customers_data.csv` 1,000 แถว)
 - `data/clean/` — ผลลัพธ์ Clean & Flagged (`.csv` / `.parquet`), `quality_audit_summary.json`, `audit_log.json`, `eda_summary.json`
 - `src/` — Reproducible Python Pipeline (`schema.py`, `audit_quality.py`, `clean_pipeline.py`, `eda_analysis.py`, `export_web_data.py`)
+- `notebooks/` — Jupyter Notebook สรุปขั้นตอนทำซ้ำได้ ([smartretail_analysis.ipynb](notebooks/smartretail_analysis.ipynb))
 - `tests/` — ชุดทดสอบ `unittest` (`5` invariants)
 - `docs/` — [competition spec](docs/smartretail_competition_spec.md), [winning playbook 100/100](docs/winning_playbook_100pts.md), [data dictionary](docs/data_dictionary.md), [quality report](docs/quality_report.md), [cleaning summary](docs/cleaning_summary.md), [executive insights](docs/executive_insights.md)
 - `web/` — Next.js 14 Static Export Dashboard (`output: "export"`, Tailwind CSS, Recharts)
