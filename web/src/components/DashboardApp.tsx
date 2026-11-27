@@ -1065,7 +1065,7 @@ export function DashboardApp({ onLogout }: DashboardAppProps) {
                         System Performance &amp; Data Dictionary
                       </h2>
                       <p className="text-xs text-slate-600">
-                        บีบอัดข้อมูล Raw 3.87 MB (50,000 แถว) → 5D OLAP Cube 344.3 KB (ลดขนาด 11.2×) • First Load JS 233 kB • Filter Latency &lt; 5 ms
+                        บีบอัดข้อมูล Raw 3.87 MB (50,000 แถว) → 5D OLAP Cube 345.1 KB (ลดขนาด 11.2×) • First Load JS 234 kB • Filter Latency &lt; 5 ms
                       </p>
                     </div>
                     <div className="overflow-x-auto max-h-64">

@@ -72,7 +72,7 @@
 ---
 
 ## Slide 10 — [DEMO] ระบบ Web Dashboard & Performance Design (`7:45 – 8:30`)
-- **Key Message**: Next.js Static Export + Pre-aggregated OLAP Cube (`344.3 KB`) โหลดทันที ตอบโจทย์ใน <= 3 คลิก
+- **Key Message**: Next.js Static Export + Pre-aggregated OLAP Cube (`345.1 KB`) โหลดทันที ตอบโจทย์ใน <= 3 คลิก
 - **Highlights**: Demo Login (`judge@smartretail.co.th`), Dual-Reporting Toggle (`Cleaned vs Raw`), `What -> So What -> Now What` ใต้ทุกกราฟ, Export Full `49.2k` CSV และรันออฟไลน์ได้
 
 ---

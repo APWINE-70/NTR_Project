@@ -23,7 +23,7 @@
 | **3. การสื่อสารด้วยกราฟ/ตาราง** | **20** | กราฟไม่มีหน่วย/แกนเริ่มไม่เป็น 0, ไม่มีสรุปใต้กราฟ, ตัวเลขกราฟไม่ตรงสไลด์ | ทุกกราฟใน Dashboard ใช้สเกล 0, เลือกกราฟตรงชนิดข้อมูล, มีกล่อง **`What -> So What -> Now What`** ใต้ทุกกราฟ และดึงเลขชุดเดียวจาก `eda_summary.json` |
 | **4. การใช้งานระบบ (UX/UI)** | **6** | เมนูซับซ้อน, ไม่มี Loading/Empty/Error State, ฟอนต์เล็กสีกลืน | โครงสร้าง `Overview -> Detail` 4 แท็บ หาคำตอบใน <= 3 คลิก, มี `Loading / Empty / Reset Filter / Login Error`, Color Contrast ชัดเจน |
 | **5. การติดตั้งและใช้งานจริง** | **3** | เว็บเข้าไม่ได้ ไม่มี Demo Login หรือไม่มีตัวรันสำรองเมื่อไม่มีเน็ต | หน้า Login มีปุ่ม **Quick Demo Fill (`judge@smartretail.co.th` / `SmartRetail2025!`)**, รองรับ Vercel Static Hosting + สคริปต์ออฟไลน์ `run_local.ps1` / `run_local.bat` / `Dockerfile` |
-| **6. ประสิทธิภาพ (Performance)** | **5** | ยัด JSON 50,000 แถว (15-20 MB) ลงหน้าเว็บจนเบราว์เซอร์ค้าง | Pre-aggregate เป็น Multi-dimensional OLAP Cube (`dashboard_data.json` เหลือเพียง `344.3 KB`!) + Static Export โหลดหน้าแรกทันทีและ Filter < 5 ms |
+| **6. ประสิทธิภาพ (Performance)** | **5** | ยัด JSON 50,000 แถว (15-20 MB) ลงหน้าเว็บจนเบราว์เซอร์ค้าง | Pre-aggregate เป็น Multi-dimensional OLAP Cube (`dashboard_data.json` เหลือเพียง `345.1 KB`!) + Static Export โหลดหน้าแรกทันทีและ Filter < 5 ms |
 | **7. สรุปสาระสำคัญผ่านสไลด์** | **20** | อัดตัวหนังสือเต็มสไลด์, ไม่มี Owner/Timeline ในข้อเสนอแนะ | 12 สไลด์ (`1 สไลด์ = 1 ประเด็นหลัก`) ตามโครงเรื่อง `Problem -> Method -> Findings -> Recommendations` พร้อมตาราง Action Plan ระบุผู้รับผิดชอบและกรอบเวลา Q1–Q4 |
 | **8. การนำเสนอและตอบคำถาม** | **10** | พูดเกิน 10 นาที, ตอบคำถามเรื่อง Outlier/Correlation ไม่ได้ | มีบทพูดจับเวลา 10 นาทีเป๊ะ และคลังคำตอบ Q&A สำหรับคำถามยอดฮิตของกรรมการ |
 
